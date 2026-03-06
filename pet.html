@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PetPalooza</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+overflow-x:hidden;
+}
+
+/* Top Bar */
+
+.top-bar{
+background:#e9e9e9;
+padding:8px 20px;
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+/* Navbar */
+
+.navbar{
+background:#2d4fbc;
+padding:15px 40px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+color:white;
+flex-wrap:wrap;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:bold;
+}
+
+.search-box{
+background:white;
+padding:8px 15px;
+border-radius:25px;
+width:350px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.search-box input{
+border:none;
+outline:none;
+width:100%;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+}
+
+.cart span{
+background:yellow;
+color:black;
+border-radius:50%;
+padding:2px 7px;
+font-size:12px;
+}
+
+/* Category Menu */
+
+.category-menu{
+background:#2d4fbc;
+padding:12px 40px;
+display:flex;
+gap:35px;
+color:white;
+justify-content:flex-end;
+flex-wrap:wrap;
+}
+
+.category-menu a{
+color:white;
+text-decoration:none;
+}
+
+/* Dropdown */
+
+.dropdown{
+position:relative;
+}
+
+.mega-menu{
+position:absolute;
+top:40px;
+left:0;
+background:white;
+width:900px;
+max-width:90vw;
+display:flex;
+gap:40px;
+padding:30px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+opacity:0;
+visibility:hidden;
+transition:0.3s;
+z-index:100;
+flex-wrap:wrap;
+}
+
+.dropdown:hover .mega-menu{
+opacity:1;
+visibility:visible;
+}
+
+.menu-column{
+width:200px;
+}
+
+.menu-column h4{
+margin-bottom:10px;
+color:black;
+}
+
+.menu-column p{
+margin:6px 0;
+color:#333;
+cursor:pointer;
+}
+
+.menu-column p:hover{
+color:#2d4fbc;
+}
+
+/* Footer */
+
+.footer{
+background:#2f4db8;
+color:white;
+padding:60px 40px;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:40px;
+max-width:1200px;
+margin:auto;
+}
+
+.footer-column h3{
+margin-bottom:15px;
+}
+
+.footer-column ul{
+list-style:none;
+}
+
+.footer-column ul li{
+margin-bottom:10px;
+cursor:pointer;
+}
+
+.footer-column ul li:hover{
+text-decoration:underline;
+}
+
+.footer-column p{
+margin:6px 0;
+}
+
+.social-icons{
+display:flex;
+gap:15px;
+margin-bottom:20px;
+}
+
+.social-icons i{
+font-size:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.fa-facebook-f{color:#1877F2;}
+.fa-instagram{color:#E4405F;}
+.fa-youtube{color:#FF0000;}
+.fa-whatsapp{color:#25D366;}
+
+.social-icons i:hover{
+transform:scale(1.2);
+}
+
+.subscribe input{
+width:220px;
+padding:10px;
+border-radius:5px;
+border:none;
+margin-bottom:10px;
+}
+
+.subscribe button{
+width:220px;
+padding:10px;
+border-radius:5px;
+border:none;
+background:#e6ecff;
+color:#2f4db8;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* Tablet */
+
+@media(max-width:992px){
+
+.navbar{
+flex-direction:column;
+gap:15px;
+}
+
+.search-box{
+width:100%;
+max-width:400px;
+}
+
+.footer-container{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.top-bar{
+flex-direction:column;
+text-align:center;
+gap:5px;
+}
+
+.nav-links{
+flex-direction:column;
+}
+
+.category-menu{
+flex-direction:column;
+align-items:center;
+}
+
+.mega-menu{
+position:static;
+width:100%;
+box-shadow:none;
+}
+
+.footer-container{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.social-icons{
+justify-content:center;
+}
+
+.subscribe input,
+.subscribe button{
+width:100%;
+}
+
+}
+.hero{
+position:relative;
+display:flex;
+justify-content:space-between;
+align-items:center;
+height:300px;
+overflow:hidden;
+}
+
+.hero img{
+width:50%;
+height:100%;
+object-fit:cover;
+}
+
+
+/* CENTER LOGO */
+
+.center-logo{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+width:200px;
+height:200px;
+background:#1f4ed8;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:24px;
+font-weight:bold;
+}
+
+.center-logo span{
+font-size:40px;
+}
+
+
+/* SERVICES SECTION */
+
+.services{
+margin-top:-50px;
+display:flex;
+justify-content:center;
+padding:40px 20px;
+}
+
+.service-container{
+background:#eaeaea;
+padding:40px;
+border-radius:25px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:25px;
+max-width:1200px;
+width:100%;
+}
+
+.service-card{
+background:#8be28b;
+padding:35px 20px;
+text-align:center;
+border-radius:10px;
+transition:0.3s;
+cursor:pointer;
+}
+
+.service-card i{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.service-card h3{
+font-size:18px;
+}
+
+.service-card:hover{
+transform:translateY(-5px);
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+
+/* TABLET */
+
+@media(max-width:992px){
+
+.hero{
+height:250px;
+}
+
+.center-logo{
+width:160px;
+height:160px;
+font-size:20px;
+}
+
+.service-container{
+grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.hero{
+flex-direction:column;
+height:auto;
+}
+
+.hero img{
+width:100%;
+height:180px;
+}
+
+.center-logo{
+position:absolute;
+width:130px;
+height:130px;
+font-size:18px;
+}
+
+.services{
+margin-top:-50px;
+}
+
+.service-container{
+grid-template-columns:repeat(2,1fr);
+padding:25px;
+}
+
+.service-card{
+padding:25px 10px;
+}
+
+}
+.pet-services{
+background:#8BE28B;
+padding:50px 80px;
+font-family: Arial, sans-serif;
+}
+
+.pet-services h2{
+font-size:36px;
+margin-bottom:20px;
+}
+
+.pet-services p{
+font-size:18px;
+line-height:1.6;
+max-width:1000px;
+}
+@media(max-width:992px){
+
+.pet-services{
+padding:40px 40px;
+}
+
+.pet-services h2{
+font-size:30px;
+}
+
+.pet-services p{
+font-size:16px;
+}
+
+}
+@media (max-width:600px){
+
+.pet-services{
+    padding:25px 15px;
+}
+
+.pet-services h2{
+    font-size:22px;
+}
+
+.pet-services p{
+    font-size:14px;
+    line-height:1.6;
+}
+
+}
+
+.offer-section{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+padding:40px;
+}
+
+/* Left Box */
+
+.summer-box{
+background:#1849e4;
+color:white;
+width:35%;
+padding:50px 30px;
+text-align:center;
+border-radius:5px;
+}
+
+.summer-box h1{
+font-size:36px;
+margin-bottom:20px;
+}
+
+.summer-box p{
+font-size:18px;
+margin-bottom:30px;
+line-height:1.6;
+}
+
+/* Right Box */
+
+.monthly-box{
+background:#8ee28c;
+width:35%;
+padding:50px 30px;
+text-align:center;
+border-radius:5px;
+}
+
+.monthly-box h1{
+font-size:36px;
+margin-bottom:20px;
+}
+
+.monthly-box p{
+font-size:18px;
+margin-bottom:30px;
+line-height:1.6;
+}
+
+/* Center Image */
+
+.center-img{
+width:70%;
+height:70%;
+}
+
+.center-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+
+/* Buttons */
+
+button{
+padding:15px 40px;
+border:none;
+border-radius:30px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+
+/* Left Button */
+
+.book-btn{
+background:white;
+color:black;
+}
+
+.book-btn:hover{
+background:black;
+color:white;
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Right Button */
+
+.details-btn{
+background:#1849e4;
+color:white;
+}
+
+.details-btn:hover{
+background:white;
+color:#1849e4;
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Mobile Responsive */
+
+@media(max-width:900px){
+
+.offer-section{
+flex-direction:column;
+}
+
+.summer-box,
+.monthly-box,
+.center-img{
+width:100%;
+}
+
+.center-img img{
+height:300px;
+}
+
+}
+
+.cards{
+width:90%;
+margin:60px auto;
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:40px;
+}
+
+/* CARD */
+
+.card{
+background:#fff;
+border:2px solid #333;
+text-align:center;
+padding:40px 25px;
+}
+
+.card p{
+font-size:20px;
+line-height:1.5;
+margin-bottom:35px;
+}
+
+/* IMAGE CARD */
+
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* BUTTON */
+
+.btn{
+background:#174AE6;
+color:white;
+border:none;
+padding:15px 35px;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#0f35b8;
+transform:scale(1.05);
+}
+
+/* TABLET */
+
+@media (max-width:992px){
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* MOBILE */
+
+@media (max-width:600px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="left">
+        <i class="fa fa-phone"></i> +91-1234567890
+    </div>
+    <div class="right">
+        <i class="fa fa-envelope"></i> Support@petpalooza.com
+    </div>
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar">
+    <div class="logo">
+       <span class="paw">🐾</span> PetPaloza
+    </div>
+
+    <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Search for products">
+    </div>
+
+    <div class="nav-links">
+        <a  href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html"><i class="fa fa-user"></i> Log In</a>
+        <a class="cart" href="cart.html"><i class="fa fa-shopping-cart"></i> Cart <span>1</span></a>
+    </div>
+</nav>
+
+<!-- Category Menu -->
+<div class="category-menu">
+    <a  href="dog.html">Dog <i class="fa fa-chevron-down"></i></a>
+    <a class="active" href="cat.html">Cat <i class="fa fa-chevron-down"></i></a>
+    <a href="small.html">Small pets <i class="fa fa-chevron-down"></i></a>
+    <div class="dropdown">
+    <a href="pet.html">Pet Service <i class="fa fa-chevron-down"></i></a>
+    <div class="mega-menu">
+
+<div class="menu-column">
+<h4>Pet Services</h4>
+<p>Grooming Salon</p>
+<p>Training Classes</p>
+<p>Pet Hostel Boarding</p>
+<p>Doggie Day Camb</p>
+<p>Vaterinary care</p>
+
+</div>
+
+<div class="menu-column">
+<h4>Adoption</h4>
+<p>Pet Adoption</p>
+<p>Petplooza Charities</p>
+</div>
+
+</div>
+</div>
+    <a href="shop.html">Shop by Brand <i class="fa fa-chevron-down"></i></a>
+    <a href="#">Shop by Breed <i class="fa fa-chevron-down"></i></a>
+    <a href="consult.html">Consult a Vet</a>
+</div>
+
+<section class="hero">
+
+<img src="image/IMG_20250613_211507_147.png" alt="dog">
+
+<div class="center-logo">
+<span>🐾</span>
+PetPalooza
+</div>
+
+<img src="image/IMG_20250613_211541_736.png" alt="dog">
+
+</section>
+
+
+
+<!-- SERVICES -->
+
+<section class="services">
+
+<div class="service-container">
+
+<div class="service-card">
+<i class="fa-solid fa-scissors"></i>
+<h3>Grooming</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-solid fa-hotel"></i>
+<h3>PetsHotel</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-solid fa-bone"></i>
+<h3>Doggie Day Camp</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-solid fa-graduation-cap"></i>
+<h3>Training</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-solid fa-briefcase-medical"></i>
+<h3>Veterinary Care</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-regular fa-heart"></i>
+<h3>Adoption</h3>
+</div>
+
+</div>
+
+</section>
+<section class="pet-services">
+
+<h2>Pet Services</h2>
+
+<p>
+Whether it’s a pamper day, playdate, sleepover, training class or veterinary visit, 
+we provide the best in pet services with highly trained, passionate associates. 
+From our pet hotel & doggie day camp as an alternative to pet sitting, to our 
+dog training and grooming as an alternative to DIY, our services are conveniently 
+located inside most of our PetSmart stores.
+</p>
+
+</section>
+<section class="offer-section">
+
+<div class="summer-box">
+
+<h1>Summer Special</h1>
+
+<p>
+Upgrade a salon visit or overnight stay with a strawberry ice cream spritz,
+$350+ in coupon savings & more
+</p>
+
+<button class="book-btn">Book Now</button>
+
+</div>
+
+
+<div class="center-img">
+
+<img src="image/IMG_20250611_151037_116 (1).png" >
+
+</div>
+
+
+<div class="monthly-box">
+
+<h1>Monthly specials</h1>
+
+<p>
+Check out deals, offers & events in grooming,
+boarding, day camp & training
+</p>
+
+<button class="details-btn">Get Details</button>
+
+</div>
+
+</section>
+<section class="cards">
+
+<!-- CARD 1 -->
+
+<div class="card">
+
+<p>
+Yappy Hour <br>
+$5 OFF on salon walk-in services <br>
+Monday Thru Friday
+</p>
+<button class="btn">Learn more</button>
+
+</div>
+
+
+<!-- IMAGE CARD -->
+
+<div class="card">
+<p>
+ONLY $129 any 6-wk.Training <br>class <br>
+(that's $21.50 a class) valid thru 7/6^.
+</p>
+
+<button class="btn">Book Stay</button>
+
+
+</div>
+<div class="card">
+
+<p>
+Traveling without your pet this summer? <br>
+Suite upgrades and fun add-ons make their stay even more special.
+</p>
+
+<button class="btn">Book Stay</button>
+
+</div>
+
+</section>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-column">
+      <h2 class="logo">🐾 PetPalooza</h2>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Shop</li>
+        <li>Blog</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-column">
+      <h3>Categories</h3>
+      <ul>
+        <li>Dog</li>
+        <li>Cat</li>
+        <li>Fish</li>
+        <li>Rats</li>
+        <li>Rabbits</li>
+        <li>Hamsters</li>
+        <li>Guinea pigs</li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li>Privacy Policy</li>
+        <li>Refund & Returns Policy</li>
+        <li>Shipping Policy</li>
+        <li>Terms & Conditions</li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-column">
+      <h3>Follow</h3>
+      <div class="social-icons">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-whatsapp"></i>
+      </div>
+
+      <h3 class="touch">Get in Touch</h3>
+      <p>Call: +91-1234567890</p>
+     <p>Email: <a href="mailto:support@petpalooza.com">support@petpalooza.com</a></p>
+
+    </div>
+
+    <!-- Column 5 -->
+    <div class="footer-column subscribe">
+      <h3>For Subscribe</h3>
+      <input type="email" placeholder="Email">
+      <button>Subscribe Now</button>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
+

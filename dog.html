@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PetPalooza</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* Top Bar */
+.top-bar{
+    background:#e9e9e9;
+    padding:8px 40px;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+}
+
+@media (max-width: 992px){
+    .top-bar{
+        padding:8px 20px;
+        font-size:13px;
+    }
+}
+
+
+@media (max-width: 600px){
+
+    .top-bar{
+        flex-direction: column;   /* side by side → column */
+        align-items: center;
+        text-align: center;
+        gap:5px;
+        padding:10px 15px;
+        font-size:12px;
+    }
+
+    .top-bar .left,
+    .top-bar .right{
+        width:100%;
+    }
+}
+/* Navbar */
+.navbar{
+    background:#2d4fbc;
+    padding:15px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:white;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo img{
+    width:35px;
+}
+
+.search-box{
+    background:white;
+    padding:8px 15px;
+    border-radius:25px;
+    width:350px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+    width:100%;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.nav-links .active{
+    color:yellow;
+    font-weight:bold;
+}
+
+.cart span{
+    background:yellow;
+    color:black;
+    border-radius:50%;
+    padding:2px 7px;
+    font-size:12px;
+}
+@media (max-width: 992px){
+
+    .navbar{
+        flex-direction: column;
+        gap:15px;
+        padding:15px 25px;
+        text-align:center;
+    }
+
+    .search-box{
+        width:100%;
+        max-width:450px;
+    }
+
+    .nav-links{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap:20px;
+    }
+}
+
+@media (max-width: 600px){
+
+    .navbar{
+        padding:15px 15px;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .search-box{
+        width:100%;
+        padding:6px 12px;
+    }
+
+    .nav-links{
+        flex-direction: column;   /* horizontal → vertical */
+        gap:10px;
+    }
+
+    .nav-links a{
+        font-size:14px;
+    }
+
+    .cart span{
+        font-size:10px;
+        padding:2px 6px;
+    }
+}
+
+/* Category Menu */
+.category-menu{
+    background:#2d4fbc;
+    padding:12px 60px;
+    display:flex;
+    gap:35px;
+    color:white;
+    justify-content:flex-end;   
+}
+.category-menu a{
+    cursor:pointer;
+    color:white;           /* make links white */
+    text-decoration:none;  /* optional: remove underline */
+}
+
+@media (max-width: 992px){
+
+    .category-menu{
+        padding:12px 25px;
+        gap:20px;
+        justify-content:center;   /* right → center */
+        flex-wrap:wrap;           /* wrap items */
+    }
+}
+
+@media (max-width: 600px){
+
+    .category-menu{
+        padding:12px 15px;
+        gap:15px;
+        flex-direction:column;    /* horizontal → vertical */
+        align-items:center;
+        text-align:center;
+        font-size:14px;
+    }
+
+    .category-menu a{
+        width:100%;
+    }
+}
+/* Dropdown */
+
+.dropdown{
+position:relative;
+}
+
+.mega-menu{
+position:absolute;
+top:40px;
+left:-250px;
+background:white;
+width:900px;
+display:flex;
+gap:40px;
+padding:30px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+opacity:0;
+visibility:hidden;
+transition:0.3s;
+z-index:100;
+}
+
+.dropdown:hover .mega-menu{
+opacity:1;
+visibility:visible;
+}
+
+.menu-column{
+width:200px;
+}
+
+.menu-column h4{
+margin-bottom:10px;
+color:black;
+}
+
+.menu-column p{
+margin:6px 0;
+color:#333;
+cursor:pointer;
+}
+
+.menu-column p:hover{
+color:#2d4fbc;
+}
+@media (max-width:992px){
+
+.mega-menu{
+width:700px;
+left:-200px;
+gap:25px;
+padding:20px;
+}
+
+.menu-column{
+width:150px;
+}
+
+.menu-column h4{
+font-size:15px;
+}
+
+.menu-column p{
+font-size:14px;
+}
+
+}
+@media (max-width:600px){
+
+.mega-menu{
+position:static;
+width:100%;
+flex-direction:column;
+gap:20px;
+padding:20px;
+box-shadow:none;
+}
+
+.dropdown:hover .mega-menu{
+opacity:1;
+visibility:visible;
+}
+
+.menu-column{
+width:100%;
+}
+
+.menu-column h4{
+font-size:16px;
+}
+
+.menu-column p{
+font-size:14px;
+}
+
+}
+.product-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:40px;
+}
+
+/* FILTER */
+
+.filter-dropdown{
+position:relative;
+}
+
+.filter-btn{
+padding:10px 20px;
+border:1px solid #ccc;
+background:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.filter-menu{
+position:absolute;
+top:50px;
+left:0;
+width:260px;
+background:white;
+border:1px solid #ddd;
+padding:20px;
+display:none;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.filter-dropdown:hover .filter-menu{
+display:block;
+}
+
+.filter-menu h3{
+margin-top:15px;
+font-size:16px;
+}
+
+.filter-menu label{
+display:block;
+margin:5px 0;
+font-size:14px;
+}
+
+
+/* SORT */
+
+.sort-dropdown{
+position:relative;
+}
+
+.sort-btn{
+padding:10px 20px;
+border:1px solid #ccc;
+background:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.sort-menu{
+position:absolute;
+top:50px;
+right:0;
+width:200px;
+background:white;
+border:1px solid #ddd;
+display:none;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.sort-dropdown:hover .sort-menu{
+display:block;
+}
+
+.sort-menu p{
+padding:12px;
+border-bottom:1px solid #eee;
+cursor:pointer;
+}
+
+.sort-menu p:hover{
+background:#f5f5f5;
+}
+@media (max-width:768px){
+
+.product-header{
+flex-direction:column;
+gap:20px;
+}
+
+.filter-menu{
+width:100%;
+}
+
+.sort-menu{
+width:100%;
+}
+
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#2146c7;
+color:white;
+}
+
+.search{
+width:400px;
+padding:10px;
+border-radius:20px;
+border:none;
+}
+
+.header nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+/* CATEGORY NAV */
+
+.category-nav{
+display:flex;
+gap:30px;
+padding:15px 40px;
+background:#2146c7;
+color:white;
+}
+
+.category-nav a{
+cursor:pointer;
+}
+
+.category-nav .active{
+color:yellow;
+}
+
+
+.footer {
+  background-color: #2f4db8;
+  color: white;
+  padding: 60px 80px;
+  font-family: Arial, sans-serif;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px;
+}
+
+.footer-column h3,
+.logo {
+  margin-bottom: 15px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.footer-column ul li:hover {
+  text-decoration: underline;
+}
+.footer-column p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.footer-column a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.social-icons i {
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Individual Brand Colors */
+.fa-facebook-f {
+  color: #1877F2;   /* Facebook Blue */
+}
+
+.fa-instagram {
+  color: #E4405F;   /* Instagram Pink */
+}
+
+.fa-youtube {
+  color: #FF0000;   /* YouTube Red */
+}
+
+.fa-whatsapp {
+  color: #25D366;   /* WhatsApp Green */
+}
+
+/* Optional hover effect */
+.social-icons i:hover {
+  transform: scale(1.2);
+}
+
+
+.subscribe input {
+  width: 220px;   /* Fixed width like design */
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  margin-bottom: 10px;
+}
+
+.subscribe button {
+  width: 220px;   /* Same width as input */
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background: #e6ecff;
+  color: #2f4db8;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+.subscribe button:hover {
+  background-color: #f0f0f0;
+}
+@media (max-width: 992px){
+
+    .footer-container{
+        grid-template-columns: repeat(2, 1fr);  /* 5 → 2 columns */
+        gap:30px;
+    }
+
+    .subscribe input,
+    .subscribe button{
+        width:100%;   /* full width in tablet */
+        max-width:250px;
+    }
+
+    .social-icons{
+        justify-content:flex-start;
+    }
+}
+@media (max-width: 600px){
+
+    .footer-container{
+        grid-template-columns: 1fr;   /* 2 → 1 column */
+        text-align:center;
+    }
+
+    .social-icons{
+        justify-content:center;
+    }
+
+    .subscribe input,
+    .subscribe button{
+        width:100%;
+        max-width:100%;
+    }
+
+    .footer-column ul li{
+        font-size:14px;
+    }
+
+    .footer-column p{
+        font-size:14px;
+    }
+}
+.container{
+display:grid;
+grid-template-columns:300px 1fr;
+gap:30px;
+padding:40px;
+}
+
+/* Left Side */
+.left-card{
+display:flex;
+flex-direction:column;
+gap:25px;
+}
+
+.left-card div img{
+width:80%;
+border-radius:10px;
+}
+
+.left-card h3{
+margin-top:10px;
+font-size:18px;
+}
+
+.left-card p{
+font-size:14px;
+color:#555;
+}
+/* Right Side */
+.product-grid{
+display:grid;
+grid-template-columns: repeat(3,1fr);
+gap:20px;
+}
+
+.product-card{
+border:1px solid #ddd;
+padding:15px;
+text-align:center;
+}
+
+.product-card img{
+width:100%;
+height:160px;
+object-fit:contain;
+}
+
+.product-card h4{
+margin:10px 0;
+}
+
+.product-card p{
+font-size:18px;
+font-weight:bold;
+}
+
+.tag{
+background:black;
+color:white;
+padding:4px 8px;
+border-radius:5px;
+font-size:13px;
+display:inline-block;
+margin:5px 0;
+}
+
+.product-card button{
+width:100%;
+background:#1e5eff;
+color:white;
+border:none;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+}
+/* TABLET */
+
+@media (max-width: 992px){
+
+.container{
+grid-template-columns: 1fr;
+}
+
+.top-deals{
+flex-direction:row;
+overflow-x:auto;
+}
+
+.product-grid{
+grid-template-columns: repeat(2,1fr);
+}
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 576px){
+
+.product-grid{
+grid-template-columns: 1fr;
+}
+
+.product-card img{
+height:140px;
+}
+
+}
+.banner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#8DE08D;
+padding:40px;
+gap:30px;
+}
+
+.banner-left img,
+.banner-right img{
+width:220px;
+}
+
+.banner-text{
+flex:1;
+text-align:center;
+}
+
+.banner-text h2{
+font-size:22px;
+font-weight:600;
+line-height:1.5;
+}
+@media (max-width:768px){
+
+.banner{
+flex-direction:column;
+text-align:center;
+}
+
+.banner-left img,
+.banner-right img{
+width:180px;
+}
+
+.banner-text h2{
+font-size:18px;
+}
+
+}
+
+</style>
+    
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="left">
+        <i class="fa fa-phone"></i> +91-1234567890
+    </div>
+    <div class="right">
+        <i class="fa fa-envelope"></i> Support@petpalooza.com
+    </div>
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar">
+    <div class="logo">
+       <span class="paw">🐾</span> PetPaloza
+    </div>
+
+    <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Search for products">
+    </div>
+
+    <div class="nav-links">
+        <a  href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html"><i class="fa fa-user"></i> Log In</a>
+        <a class="cart" href="cart.html"><i class="fa fa-shopping-cart"></i> Cart <span>1</span></a>
+    </div>
+</nav>
+
+<!-- Category Menu -->
+<div class="category-menu">
+
+<div class="dropdown">
+    <a class="active" href="dog.html">Dog <i class="fa fa-chevron-down"></i></a>
+<div class="mega-menu">
+
+<div class="menu-column">
+<h4>Dry & wet food</h4>
+<p>Dry Dog Food</p>
+<p>Wet Dog Food</p>
+<p>Veg Dog Food</p>
+<p>Grain Free Dog Food</p>
+<p>Human Grade Food</p>
+<p>Low Grain Dog Food</p>
+<p>Prescription Dog Food</p>
+<p>Puppy Food</p>
+</div>
+
+<div class="menu-column">
+<h4>Clothing</h4>
+<p>T-shirts</p>
+<p>Raincoat</p>
+<p>Sweaters</p>
+<p>Special Occasion Wear</p>
+<p>Hoodies & Sweatshirts</p>
+<p>Jackets</p>
+<p>Socks</p>
+<p>Dresses</p>
+<p>Shoes</p>
+<p>Bandana</p>
+</div>
+
+<div class="menu-column">
+<h4>Dog toys</h4>
+<p>Rope Toys</p>
+<p>Tough Chew Toys</p>
+<p>Chew Toys</p>
+<p>Plush Toys</p>
+<p>Interactive Toys</p>
+<p>Squeaky Toys</p>
+<p>Ball Toys</p>
+<p>Fetch Toys</p>
+</div>
+
+<div class="menu-column">
+<h4>Health care</h4>
+<p>Skin Care</p>
+<p>Eye Care</p>
+<p>Digestion And Immunity</p>
+<p>Hip And Joint Care</p>
+<p>Dental Care</p>
+<p>Calcium Supplements</p>
+<p>Ear Care</p>
+<p>Deworming</p>
+<p>Tick And Flea Solutions</p>
+<p>Antibiotics</p>
+</div>
+
+</div>
+</div>
+
+
+    <a href="cat.html">Cat <i class="fa fa-chevron-down"></i></a>
+    <a href="small.html">Small pets <i class="fa fa-chevron-down"></i></a>
+    <a href="pet.html">Pet Service <i class="fa fa-chevron-down"></i></a>
+    <a href="shop.html">Shop by Brand <i class="fa fa-chevron-down"></i></a>
+    <a href="#">Shop by Breed <i class="fa fa-chevron-down"></i></a>
+    <a href="consult.html">Consult a Vet</a>
+</div>
+<section class="product-header">
+
+<div class="filter-dropdown">
+<button class="filter-btn">⚙ Filters ▼</button>
+
+<div class="filter-menu">
+
+<h3>Brand</h3>
+<label><input type="checkbox"> Aeolus</label>
+<label><input type="checkbox"> All For Paws</label>
+<label><input type="checkbox"> Arden Grange</label>
+<label><input type="checkbox"> Bayer</label>
+<label><input type="checkbox"> Beaphar</label>
+
+<h3>Size</h3>
+<label><input type="checkbox"> X</label>
+<label><input type="checkbox"> Small</label>
+<label><input type="checkbox"> S</label>
+<label><input type="checkbox"> M</label>
+<label><input type="checkbox"> Medium</label>
+
+
+<h3>Breed</h3>
+<label><input type="checkbox"> Beagle</label>
+<label><input type="checkbox"> Golden Retriever</label>
+<label><input type="checkbox"> German Stephard</label>
+<label><input type="checkbox"> Labrador</label>
+<label><input type="checkbox"> Pug</label>
+
+<h3>Life Stage</h3>
+<label><input type="checkbox"> Puppy</label>
+<label><input type="checkbox"> Adult Dog</label>
+<label><input type="checkbox"> Senior Dog</label>
+<label><input type="checkbox"> Adult Cat</label>
+<label><input type="checkbox"> Senior Dog</label>
+
+<h3>Flavor</h3>
+<label><input type="checkbox"> Chicken</label>
+<label><input type="checkbox"> Egg</label>
+<label><input type="checkbox"> Fish</label>
+<label><input type="checkbox"> Fruits</label>
+<label><input type="checkbox"> Vegetables</label>
+
+</div>
+</div>
+
+
+<div class="sort-dropdown">
+
+<button class="sort-btn">Sort By ▼</button>
+
+<div class="sort-menu">
+<p>Best sellers</p>
+<p>Relevance</p>
+<p>Price: Low - High</p>
+<p>Price: High - Low</p>
+<p>New Arrivals</p>
+<p>Top Rated</p>
+</div>
+
+</div>
+
+</section>
+        
+<section class="shop-section">
+
+<div class="container">
+
+    <!-- LEFT SIDE : TOP DEALS -->
+    <div class="top-deals">
+
+        <div class="deal-card">
+            <img src="image/dog.png" width="330px" height="200px">
+            <h3>Stress Free Summer</h3>
+            <p>Keep your pup calm along all season</p>
+        </div>
+
+        <div class="deal-card">
+            <img src="image/IMG_20250613_140914_408.png" width="330px" height="200px">
+            <h3>Toys</h3>
+            <p>All types of toys are available</p>
+        </div>
+
+        <div class="deal-card">
+            <img src="image/IMG_20250611_151037_116.png" width="330px" height="200px">
+            <h3>Dog & Cat Camb</h3>
+            <p>Taking them on a road trip, visiting dog- friendly beaches</p>
+        </div>
+
+        <div class="deal-card">
+            <img src="image/IMG_20250611_153040_224.png" width="330px" height="200px">
+            <h3>Training</h3>
+            <p>All types of training are available</p>
+        </div>
+
+        <div class="deal-card">
+            <img src="image/IMG_20250613_140722_624.png" width="330px" height="200px">
+            <h3>Natural Food</h3>
+            <p>Make your dog more healthly</p>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE : PRODUCT GRID -->
+
+    <div class="product-grid">
+
+        <div class="product-card">
+           
+            <img src="image/DogFood_Small_92921_TurkeyQuinoa_ProductImages-01-1200x1200.png">
+            <a href="zoe.html"><h4 >Turkey, Chickpea & sweet Potato<br> Small Breed 2kg</h4></a>
+            <div class="rating">⭐⭐⭐⭐☆ (453)</div>
+            <p class="price">₹1,899</p>
+            <span class="tag">2kg</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="image/image (13).png">
+            <h4>Cuddle Adult Dog Wet foods</h4>
+            <div class="rating">⭐⭐⭐⭐☆ (453)</div>
+            <p class="price">₹40</p>
+            <span class="tag">100gm</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="image/shopping (1).png">
+            <h4>Kennel Kitchen Dry Dog Food Chicken Recipe</h4>
+            <div class="rating">⭐⭐⭐⭐☆ (453)</div>
+            <p class="price">₹390</p>
+            <span class="tag">2 kg</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <!-- row 2 -->
+
+        <div class="product-card">
+            <img src="image/image (14).png">
+            <h4>Drools Dog Spike Hard Ball Toy3</h4>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price">₹160</p>
+            <span class="tag">3 inch</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="image/puppy-1.2kg-1.png">
+            <h4>Drools Puppy Dog Food Chicken And Egg Flavor</h4>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price">₹250</p>
+            <span class="tag">1.2 kg</span>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="image/image (15).png">
+            <h4>Pedigree Adult & Puppy Dry Dog<br>Food 100% Vegetarian</h4>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price">₹336</p>
+            <span class="tag">1 kg</span>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="image/image (17).png">
+            <h4>Canine Creek Real Chicken Gravy</h4>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price">₹1,305</p>
+            <span class="tag">150 g</span>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="image/image (16).png">
+            <h4>Himalaya Digestive stimulant<br>Digyton Drops for Dog and Cat</h4>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price">₹165</p>
+            <span class="tag">100 ml</span>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="image/image (15).png">
+            <h4>Pedigree Pro Adult Small Breed</h4>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price">₹1,100</p>
+            <span class="tag">3 kg</span>
+            <button>Add to Cart</button>
+        </div>
+
+    </div>
+
+</div>
+</section>
+<section class="banner">
+
+<div class="banner-left">
+<img src="image/IMG_20250611_125307_906-removebg-preview (2).png" alt="dogs">
+</div>
+
+<div class="banner-text">
+<h2>
+A balanced dog diet should consist of protein, fats,
+carbohydrates, vitamins, and minerals, along with plenty of fresh water.
+</h2>
+</div>
+
+<div class="banner-right">
+<img src="image/IMG_20250613_140523_299-removebg-preview (1).png" alt="dog food">
+</div>
+
+</section>
+
+<section>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-column">
+      <h2 class="logo">🐾 PetPalooza</h2>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Shop</li>
+        <li>Blog</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-column">
+      <h3>Categories</h3>
+      <ul>
+        <li>Dog</li>
+        <li>Cat</li>
+        <li>Fish</li>
+        <li>Rats</li>
+        <li>Rabbits</li>
+        <li>Hamsters</li>
+        <li>Guinea pigs</li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li>Privacy Policy</li>
+        <li>Refund & Returns Policy</li>
+        <li>Shipping Policy</li>
+        <li>Terms & Conditions</li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-column">
+      <h3>Follow</h3>
+      <div class="social-icons">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-whatsapp"></i>
+      </div>
+
+      <h3 class="touch">Get in Touch</h3>
+      <p>Call: +91-1234567890</p>
+     <p>Email: <a href="mailto:support@petpalooza.com">support@petpalooza.com</a></p>
+
+    </div>
+
+    <!-- Column 5 -->
+    <div class="footer-column subscribe">
+      <h3>For Subscribe</h3>
+      <input type="email" placeholder="Email">
+      <button>Subscribe Now</button>
+    </div>
+
+  </div>
+</footer>
+
+
+</section>
+</body>
+</html>

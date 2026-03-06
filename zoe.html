@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PetPalooza</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+overflow-x:hidden;
+}
+
+/* Top Bar */
+
+.top-bar{
+background:#e9e9e9;
+padding:8px 20px;
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+/* Navbar */
+
+.navbar{
+background:#2d4fbc;
+padding:15px 40px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+color:white;
+flex-wrap:wrap;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:bold;
+}
+
+.search-box{
+background:white;
+padding:8px 15px;
+border-radius:25px;
+width:350px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.search-box input{
+border:none;
+outline:none;
+width:100%;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+}
+
+.cart span{
+background:yellow;
+color:black;
+border-radius:50%;
+padding:2px 7px;
+font-size:12px;
+}
+
+/* Category Menu */
+
+.category-menu{
+background:#2d4fbc;
+padding:12px 40px;
+display:flex;
+gap:35px;
+color:white;
+justify-content:flex-end;
+flex-wrap:wrap;
+}
+
+.category-menu a{
+color:white;
+text-decoration:none;
+}
+
+/* Dropdown */
+
+.dropdown{
+position:relative;
+}
+
+.mega-menu{
+position:absolute;
+top:40px;
+left:0;
+background:white;
+width:900px;
+max-width:90vw;
+display:flex;
+gap:40px;
+padding:30px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+opacity:0;
+visibility:hidden;
+transition:0.3s;
+z-index:100;
+flex-wrap:wrap;
+}
+
+.dropdown:hover .mega-menu{
+opacity:1;
+visibility:visible;
+}
+
+.menu-column{
+width:200px;
+}
+
+.menu-column h4{
+margin-bottom:10px;
+color:black;
+}
+
+.menu-column p{
+margin:6px 0;
+color:#333;
+cursor:pointer;
+}
+
+.menu-column p:hover{
+color:#2d4fbc;
+}
+
+/* Footer */
+
+.footer{
+background:#2f4db8;
+color:white;
+padding:60px 40px;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:40px;
+max-width:1200px;
+margin:auto;
+}
+
+.footer-column h3{
+margin-bottom:15px;
+}
+
+.footer-column ul{
+list-style:none;
+}
+
+.footer-column ul li{
+margin-bottom:10px;
+cursor:pointer;
+}
+
+.footer-column ul li:hover{
+text-decoration:underline;
+}
+
+.footer-column p{
+margin:6px 0;
+}
+
+.social-icons{
+display:flex;
+gap:15px;
+margin-bottom:20px;
+}
+
+.social-icons i{
+font-size:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.fa-facebook-f{color:#1877F2;}
+.fa-instagram{color:#E4405F;}
+.fa-youtube{color:#FF0000;}
+.fa-whatsapp{color:#25D366;}
+
+.social-icons i:hover{
+transform:scale(1.2);
+}
+
+.subscribe input{
+width:220px;
+padding:10px;
+border-radius:5px;
+border:none;
+margin-bottom:10px;
+}
+
+.subscribe button{
+width:220px;
+padding:10px;
+border-radius:5px;
+border:none;
+background:#e6ecff;
+color:#2f4db8;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* Tablet */
+
+@media(max-width:992px){
+
+.navbar{
+flex-direction:column;
+gap:15px;
+}
+
+.search-box{
+width:100%;
+max-width:400px;
+}
+
+.footer-container{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.top-bar{
+flex-direction:column;
+text-align:center;
+gap:5px;
+}
+
+.nav-links{
+flex-direction:column;
+}
+
+.category-menu{
+flex-direction:column;
+align-items:center;
+}
+
+.mega-menu{
+position:static;
+width:100%;
+box-shadow:none;
+}
+
+.footer-container{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.social-icons{
+justify-content:center;
+}
+
+.subscribe input,
+.subscribe button{
+width:100%;
+}
+
+}
+.product-section{
+display:flex;
+gap:80px;
+align-items:flex-start;
+}
+
+/* LEFT */
+
+.product-left{
+flex:1;
+text-align:center;
+}
+
+.main-image{
+width:300px;
+}
+
+.dots{
+margin:15px 0;
+}
+
+.dots span{
+height:10px;
+width:10px;
+background:#ccc;
+display:inline-block;
+border-radius:50%;
+margin:5px;
+}
+
+.dots .active{
+background:#1e4ed8;
+}
+
+/* THUMBNAILS */
+
+.thumb-gallery{
+display:flex;
+gap:20px;
+justify-content:center;
+margin-top:20px;
+}
+
+.thumb-gallery img{
+width:90px;
+border:1px solid #ccc;
+padding:5px;
+}
+
+/* RIGHT SIDE */
+
+.product-right{
+flex:1;
+}
+
+.product-right h1{
+font-size:28px;
+margin-bottom:20px;
+}
+
+.desc{
+margin:20px 0;
+line-height:1.6;
+color:#444;
+}
+
+.price{
+font-size:22px;
+color:#1e4ed8;
+margin-bottom:20px;
+}
+
+.price span{
+font-size:14px;
+color:#666;
+}
+
+/* SIZE */
+
+.size{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+}
+
+.size button{
+padding:6px 15px;
+border:1px solid #ccc;
+background:white;
+cursor:pointer;
+}
+
+.active-size{
+background:#ddd;
+}
+
+/* QUANTITY */
+
+.qty{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:30px;
+}
+
+.qty input{
+width:40px;
+text-align:center;
+}
+
+/* BUTTONS */
+
+.buttons{
+display:flex;
+gap:30px;
+}
+
+.cart{
+background:#1e4ed8;
+color:white;
+border:none;
+padding:15px 40px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.buy{
+background:black;
+color:white;
+border:none;
+padding:15px 40px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.cart:hover,
+.buy:hover{
+transform:scale(1.05);
+}
+/* TABLET */
+
+@media(max-width:900px){
+
+.product-section{
+flex-direction:column;
+text-align:center;
+}
+
+.product-right{
+margin-top:40px;
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.main-image{
+width:220px;
+}
+
+.thumb-gallery img{
+width:60px;
+}
+
+.buttons{
+flex-direction:column;
+gap:15px;
+}
+
+.cart,
+.buy{
+width:100%;
+}
+
+.product-right h1{
+font-size:20px;
+}
+
+}
+
+.product-desc{
+display:flex;
+gap:40px;
+padding:60px;
+background:#f5f5f5;
+}
+
+/* LEFT TEXT */
+
+.desc-left{
+flex:2;
+}
+
+.desc-left h2{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.desc-left h4{
+margin-top:25px;
+font-size:18px;
+}
+
+.desc-left p{
+margin-top:8px;
+color:#555;
+line-height:1.6;
+}
+
+/* CENTER IMAGE */
+
+.desc-image{
+flex:1;
+display:flex;
+align-items:center;
+}
+
+.desc-image img{
+width:120%;
+height: 100%;
+}
+
+/* RIGHT BENEFITS */
+
+.desc-right{
+flex:1;
+background:#ef8f5a;
+padding:40px;
+color:#2b1b12;
+display:flex;
+flex-direction:column;
+gap:40px;
+}
+
+.benefit{
+border-bottom:1px dashed #6b3a21;
+padding-bottom:20px;
+}
+
+.benefit h3{
+font-size:18px;
+}
+/* TABLET */
+
+@media(max-width:1000px){
+
+.product-desc{
+flex-direction:column;
+padding:40px;
+}
+
+.desc-image{
+order:2;
+}
+
+.desc-right{
+order:3;
+}
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.desc-left h2{
+font-size:24px;
+}
+
+.desc-left h4{
+font-size:16px;
+}
+
+.desc-right{
+padding:25px;
+gap:25px;
+}
+
+.benefit h3{
+font-size:16px;
+}
+
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+.reviews{
+padding:40px;
+background:#f6f6f6;
+}
+
+.reviews-container{
+display:flex;
+gap:50px;
+border:1px solid #ccc;
+padding:40px;
+border-radius:15px;
+}
+
+/* LEFT */
+
+.review-summary{
+flex:1;
+}
+
+.review-summary h2{
+margin-bottom:10px;
+}
+
+.rating{
+color:yellow;
+font-size:20px;
+}
+
+.rating-bars{
+margin-top:20px;
+color:yellow ;
+}
+
+.bar{
+display:flex;
+align-items:center;
+margin-bottom:10px;
+gap:15px;
+}
+
+.progress{
+height:8px;
+background:#ddd;
+flex:1;
+border-radius:5px;
+}
+
+/* RIGHT */
+
+.review-form{
+flex:1;
+}
+
+.review-form h3{
+margin-bottom:20px;
+}
+
+.review-form label{
+display:block;
+margin-top:15px;
+margin-bottom:5px;
+}
+
+textarea{
+width:100%;
+height:100px;
+border-radius:10px;
+border:1px solid #ccc;
+padding:10px;
+}
+
+input{
+width:100%;
+height:35px;
+border-radius:8px;
+border:1px solid #ccc;
+padding:5px;
+}
+
+.checkbox{
+display:flex;
+gap:10px;
+margin-top:15px;
+font-size:14px;
+}
+
+button{
+margin-top:20px;
+padding:10px 25px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+@media (max-width:768px){
+
+.reviews-container{
+flex-direction:column;
+}
+
+.review-summary{
+margin-bottom:30px;
+}
+
+}
+
+.products-section{
+padding:50px;
+background:#f5f5f5;
+}
+
+/* header */
+
+.products-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:30px;
+}
+
+/* grid */
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+/* product card */
+
+.product-card{
+background:white;
+border:1px solid #ccc;
+padding:20px;
+text-align:center;
+border-radius:10px;
+transition:0.3s;
+}
+
+.product-card:hover{
+transform:translateY(-5px);
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.product-card img{
+width:100%;
+height:180px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+.product-card h3{
+font-size:16px;
+margin-bottom:8px;
+}
+
+.stars{
+color:#ffc107;
+margin-bottom:5px;
+}
+
+.price{
+font-weight:bold;
+}
+
+/* button */
+
+.view-btn{
+margin-top:30px;
+text-align:right;
+}
+
+.view-btn button{
+background:#1d4ed8;
+color:white;
+border:none;
+padding:12px 30px;
+border-radius:25px;
+cursor:pointer;
+}
+@media (max-width:1024px){
+
+.products{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+@media (max-width:600px){
+
+.products-header{
+flex-direction:column;
+gap:10px;
+}
+
+.products{
+grid-template-columns:1fr;
+}
+
+.view-btn{
+text-align:center;
+}
+
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="left">
+        <i class="fa fa-phone"></i> +91-1234567890
+    </div>
+    <div class="right">
+        <i class="fa fa-envelope"></i> Support@petpalooza.com
+    </div>
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar">
+    <div class="logo">
+       <span class="paw">🐾</span> PetPaloza
+    </div>
+
+    <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Search for products">
+    </div>
+
+    <div class="nav-links">
+        <a  href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html"><i class="fa fa-user"></i> Log In</a>
+        <a class="cart" href="cart.html"><i class="fa fa-shopping-cart"></i> Cart <span>1</span></a>
+    </div>
+</nav>
+
+<!-- Category Menu -->
+<div class="category-menu">
+    <a  href="dog.html">Dog <i class="fa fa-chevron-down"></i></a>
+    <a class="active" href="cat.html">Cat <i class="fa fa-chevron-down"></i></a>
+    <a href="small.html">Small pets <i class="fa fa-chevron-down"></i></a>
+    <a href="pet.html">Pet Service <i class="fa fa-chevron-down"></i></a>
+    <a href="shop.html">Shop by Brand <i class="fa fa-chevron-down"></i></a>
+    <a href="#">Shop by Breed <i class="fa fa-chevron-down"></i></a>
+    <a href="consult.html">Consult a Vet</a>
+    </div>
+<section>
+<div class="product-section">
+
+<!-- LEFT IMAGE AREA -->
+<div class="product-left">
+
+<img src="image/DogFood_Small_92921_TurkeyQuinoa_ProductImages-01-1200x1200.png" class="main-image">
+
+<div class="dots">
+<span class="active"></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="thumb-gallery">
+<img src="image/DogFood_Small_92921_TurkeyQuinoa_ProductImages-01-1200x1200.png">
+<img src="image/DogFood_Small_92921_TurkeySweetPotato_Back_1500px-1200x1200.png">
+<img src="image/DogFood_Small_92921_TurkeySweetPotato_Callouts_1500px-1200x1200.png">
+<img src="image/DogFood_Small_92921_TurkeySweetPotato_KibbleSize_1500px-1200x1200.png">
+</div>
+
+</div>
+
+
+<!-- RIGHT CONTENT -->
+<div class="product-right">
+
+<h1>Turkey, Chickpea & Sweet Potato | Small Breed 2Kg</h1>
+
+<p>Coupon code: <b>92921</b></p>
+<p>Brand: Zoe</p>
+
+<p class="desc">
+Quality sources of protein including turkey and eggs are at the foundation
+of this recipe. Healthy grains quinoa, oats & barley help provide balanced
+nutrition for your pet.
+</p>
+
+<p class="price">MRP: ₹ 1,899.00 <span>Inclusive of all taxes</span></p>
+
+<div class="size">
+<p>Available Size:</p>
+<button>1kg</button>
+<button class="active-size">2kg</button>
+</div>
+
+<div class="qty">
+<p>Quantity:</p>
+<button>-</button>
+<input type="text" value="1">
+<button>+</button>
+</div>
+
+<div class="buttons">
+<button class="cart">Add to cart</button>
+<button class="buy">Buy Now</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="product-desc">
+
+<div class="desc-left">
+
+<h2>Product Description</h2>
+
+<h4>Fresh Dog Food</h4>
+<p>
+Small Breed Dog Food, Turkey, Chickpea & Sweet Potato.
+Quality Canadian sources of protein including turkey meal and eggs
+are at the foundation of our recipe.
+</p>
+
+<h4>Flaxseed, chia seed, salmon oil for healthy skin & coat</h4>
+<p>
+This powerful combination ensures a diet rich in omega-3 fatty acids
+to help your dog maintain healthy skin & coat.
+</p>
+
+<h4>Prebiotics & probiotics for a healthy digestive system</h4>
+<p>
+Ingredients rich in dietary fiber such as sweet potatoes,
+black beans, oats and barley support digestion.
+</p>
+
+<h4>Rich in antioxidants</h4>
+<p>
+Berries and carrots loaded with antioxidants support
+a healthy immune system.
+</p>
+
+</div>
+
+
+<div class="desc-image">
+<img src="image/dog1.png">
+</div>
+
+
+<div class="desc-right">
+
+<div class="benefit">
+<h3>EXCELLENT SOURCE OF PROTEIN</h3>
+</div>
+
+<div class="benefit">
+<h3>SUPPORTS HEALTHY DIGESTION</h3>
+</div>
+
+<div class="benefit">
+<h3>LOADED WITH ANTIOXIDANTS</h3>
+</div>
+
+<div class="benefit">
+<h3>PROMOTES HEALTHY SKIN & COAT</h3>
+</div>
+
+</div>
+
+</section>
+
+<section class="reviews">
+
+<div class="reviews-container">
+
+<!-- LEFT SIDE -->
+
+<div class="review-summary">
+<h2>Customer Reviews</h2>
+<p class="rating">★★★★★</p>
+<p>0 reviews</p>
+
+<div class="rating-bars">
+
+<div class="bar">
+<span>★★★★★</span>
+<div class="progress"></div>
+</div>
+
+<div class="bar">
+<span>★★★★☆</span>
+<div class="progress"></div>
+</div>
+
+<div class="bar">
+<span>★★★☆☆</span>
+<div class="progress"></div>
+</div>
+
+<div class="bar">
+<span>★★☆☆☆</span>
+<div class="progress"></div>
+</div>
+
+<div class="bar">
+<span>★☆☆☆☆</span>
+<div class="progress"></div>
+</div>
+
+</div>
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="review-form">
+
+<h3>Be the first to review “Turkey, Chickpea & Sweet Potato | Small Breed 2Kg”</h3>
+
+<label>Your Rating *</label>
+<p class="stars">★★★★★</p>
+
+<label>Your Review *</label>
+<textarea></textarea>
+
+<label>Your Name *</label>
+<input type="text">
+
+<label>Your Email *</label>
+<input type="email">
+
+<div class="checkbox">
+<input type="checkbox">
+<span>Save my name, email, and website in this browser for the next time I comment.</span>
+</div>
+
+<button>Submit</button>
+
+</div>
+
+</div>
+
+</section>
+<section class="products-section">
+
+<div class="products-header">
+<h2>You might like</h2>
+<h2>Recently viewed products</h2>
+</div>
+
+<div class="products">
+
+<div class="product-card">
+<img src="image/image (5).png" alt="">
+<h3>Native Pet Calm Chews for Dogs</h3>
+<div class="stars">★★★★★</div>
+<p class="price">₹299</p>
+</div>
+
+<div class="product-card">
+<img src="image/image (7).png" alt="">
+<h3>Zesty Paws Advanced Calming Bites</h3>
+<div class="stars">★★★★☆</div>
+<p class="price">₹309</p>
+</div>
+
+<div class="product-card">
+<img src="image/image (8).png" alt="">
+<h3>VetIQ Calming - 60 Count</h3>
+<div class="stars">★★★★★</div>
+<p class="price">₹459</p>
+</div>
+
+<div class="product-card">
+<img src="image/image (9).png" alt="">
+<h3>Pet Honesty Hemp Calming</h3>
+<div class="stars">★★★★☆</div>
+<p class="price">₹599</p>
+</div>
+
+</div>
+
+<div class="view-btn">
+<button>View all</button>
+</div>
+
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-column">
+      <h2 class="logo">🐾 PetPalooza</h2>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Shop</li>
+        <li>Blog</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-column">
+      <h3>Categories</h3>
+      <ul>
+        <li>Dog</li>
+        <li>Cat</li>
+        <li>Fish</li>
+        <li>Rats</li>
+        <li>Rabbits</li>
+        <li>Hamsters</li>
+        <li>Guinea pigs</li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li>Privacy Policy</li>
+        <li>Refund & Returns Policy</li>
+        <li>Shipping Policy</li>
+        <li>Terms & Conditions</li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-column">
+      <h3>Follow</h3>
+      <div class="social-icons">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-whatsapp"></i>
+      </div>
+
+      <h3 class="touch">Get in Touch</h3>
+      <p>Call: +91-1234567890</p>
+     <p>Email: <a href="mailto:support@petpalooza.com">support@petpalooza.com</a></p>
+
+    </div>
+
+    <!-- Column 5 -->
+    <div class="footer-column subscribe">
+      <h3>For Subscribe</h3>
+      <input type="email" placeholder="Email">
+      <button>Subscribe Now</button>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
+
